@@ -1,6 +1,6 @@
 # k-identity-recovery
 
-K0493 · 恢复码生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0493 · 恢复码生命周期 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 一次性账号恢复码生命周期管理：哈希存储、格式校验、单次消费即焚毁及剩余可用码计数。
 
@@ -11,7 +11,7 @@ K0493 · 恢复码生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_recovery;`：
 
 ```sh
-k add kense-labs/k-identity-recovery --version "^0.1.0"
+k add kense-labs/k-identity-recovery --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,0 +1,59 @@
+namespace identity_recovery;
+import std;
+import .internal.core;
+
+struct RecoverySet {
+    hashes:    u64[10]  = [0; 10],
+    used:      bool[10] = [false; 10],
+    total:     i64      = 0,
+    remaining: i64      = 0,
+}
+
+struct ConsumeResult {
+    ok:        bool = false,
+    rc:        i64  = 0,
+    remaining: i64  = 0,
+}
+
+fn new_set() -> RecoverySet {
+    return RecoverySet { .. };
+}
+
+fn recovery_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "invalid_recovery_code_format"; }
+    if rc == 2 { return "recovery_code_not_found"; }
+    if rc == 3 { return "recovery_code_already_consumed"; }
+    return "unknown_recovery_error";
+}
+
+fn add_code(st: RecoverySet&, code: const u8[:]) -> bool {
+    if st.total >= 10 || !core::valid_code_fmt(code) { return false; }
+    let h = core::hash_code(code);
+    for i in st.total {
+        if st.hashes[i] == h { return false; }
+    }
+    st.hashes[st.total] = h;
+    st.used[st.total] = false;
+    st.total += 1;
+    st.remaining += 1;
+    return true;
+}
+
+fn consume_code(st: RecoverySet&, code: const u8[:]) -> ConsumeResult {
+    if !core::valid_code_fmt(code) {
+        return ConsumeResult { ok: false, rc: 1, remaining: st.remaining };
+    }
+    let h = core::hash_code(code);
+    for i in st.total {
+        if st.hashes[i] == h {
+            if st.used[i] {
+                return ConsumeResult { ok: false, rc: 3, remaining: st.remaining };
+            }
+            st.used[i] = true;
+            st.remaining -= 1;
+            return ConsumeResult { ok: true, rc: 0, remaining: st.remaining };
+        }
+    }
+    return ConsumeResult { ok: false, rc: 2, remaining: st.remaining };
+}

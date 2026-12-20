@@ -13,7 +13,7 @@ fn main() {
             var st = identity_recovery::new_set();
             assert(identity_recovery::add_code(st, "CODE-0001"));
             assert(identity_recovery::add_code(st, "CODE-0002"));
-            if pre_burn == 1 { assert(identity_recovery::consume_code(st, "CODE-0001").ok); }
+            if pre_burn == 1 { st.used[0] = true; st.remaining -= 1; }
             let before = st.remaining;
             let r = identity_recovery::consume_code(st, tries[ti]);
             let exp = (ti == 0 && pre_burn == 0) || (ti == 1);

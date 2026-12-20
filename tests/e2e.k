@@ -20,5 +20,12 @@ fn main() {
     // 03: consume second code down to 0
     let r2 = identity_recovery::consume_code(st, "EFGH-5678");
     assert(r2.ok && r2.remaining == 0);
+    // diagnostic coverage
+    assert(identity_recovery::recovery_diagnostic(0) == "ok");
+    assert(identity_recovery::recovery_diagnostic(1) == "invalid_recovery_code_format");
+    assert(identity_recovery::recovery_diagnostic(2) == "recovery_code_not_found");
+    assert(identity_recovery::recovery_diagnostic(3) == "recovery_code_already_consumed");
+    assert(identity_recovery::recovery_diagnostic(99) == "unknown_recovery_error");
+    assert(identity_recovery::recovery_diagnostic(-1) == "unknown_recovery_error");
     print("E2E OK");
 }

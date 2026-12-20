@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_recovery_core;
 import std;
 
 fn valid_code_fmt(c: const u8[:]) -> bool {

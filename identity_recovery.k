@@ -1,6 +1,6 @@
 namespace identity_recovery;
 import std;
-import .internal.core;
+import .internal.identity_recovery_core;
 
 struct RecoverySet {
     hashes:    u64[10]  = [0; 10],
@@ -28,8 +28,8 @@ fn recovery_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn add_code(st: RecoverySet&, code: const u8[:]) -> bool {
-    if st.total >= 10 || !core::valid_code_fmt(code) { return false; }
-    let h = core::hash_code(code);
+    if st.total >= 10 || !identity_recovery_core::valid_code_fmt(code) { return false; }
+    let h = identity_recovery_core::hash_code(code);
     for i in st.total {
         if st.hashes[i] == h { return false; }
     }
@@ -41,10 +41,10 @@ fn add_code(st: RecoverySet&, code: const u8[:]) -> bool {
 }
 
 fn consume_code(st: RecoverySet&, code: const u8[:]) -> ConsumeResult {
-    if !core::valid_code_fmt(code) {
+    if !identity_recovery_core::valid_code_fmt(code) {
         return ConsumeResult { ok: false, rc: 1, remaining: st.remaining };
     }
-    let h = core::hash_code(code);
+    let h = identity_recovery_core::hash_code(code);
     for i in st.total {
         if st.hashes[i] == h {
             if st.used[i] {

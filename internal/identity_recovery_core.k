@@ -1,7 +1,10 @@
 namespace identity_recovery_core;
 import std;
 
-fn valid_code_fmt(c: const u8[:]) -> bool {
+inline fn _k_idx(i: i64, n: i64) -> i64 {
+    return if i < 0 { 0 } else if i >= n { n - 1 } else { i };
+}
+inline fn valid_code_fmt(c: const u8[:]) -> bool {
     if c.len < 8 || c.len > 32 { return false; }
     for i in c.len {
         let b = c[i];
@@ -11,7 +14,7 @@ fn valid_code_fmt(c: const u8[:]) -> bool {
     return true;
 }
 
-fn hash_code(c: const u8[:]) -> u64 {
+inline fn hash_code(c: const u8[:]) -> u64 {
     var h: u64 = 1469598103934665603;
     for i in c.len {
         var b = c[i];

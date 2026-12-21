@@ -31,10 +31,10 @@ fn add_code(st: RecoverySet&, code: const u8[:]) -> bool {
     if st.total >= 10 || !identity_recovery_core::valid_code_fmt(code) { return false; }
     let h = identity_recovery_core::hash_code(code);
     for i in st.total {
-        if st.hashes[i] == h { return false; }
+        if st.hashes[identity_recovery_core::_k_idx(i, 10)] == h { return false; }
     }
-    st.hashes[st.total] = h;
-    st.used[st.total] = false;
+    st.hashes[identity_recovery_core::_k_idx(st.total, 10)] = h;
+    st.used[identity_recovery_core::_k_idx(st.total, 10)] = false;
     st.total += 1;
     st.remaining += 1;
     return true;
@@ -46,11 +46,11 @@ fn consume_code(st: RecoverySet&, code: const u8[:]) -> ConsumeResult {
     }
     let h = identity_recovery_core::hash_code(code);
     for i in st.total {
-        if st.hashes[i] == h {
+        if st.hashes[identity_recovery_core::_k_idx(i, 10)] == h {
             if st.used[i] {
                 return ConsumeResult { ok: false, rc: 3, remaining: st.remaining };
             }
-            st.used[i] = true;
+            st.used[identity_recovery_core::_k_idx(i, 10)] = true;
             st.remaining -= 1;
             return ConsumeResult { ok: true, rc: 0, remaining: st.remaining };
         }
